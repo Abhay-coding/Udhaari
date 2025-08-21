@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udhaari - Smart Finance for Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.5s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .fade-out {
+            animation: fadeOut 0.5s ease-out forwards;
+        }
+        
+        @keyframes fadeOut {
+            0% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+        
+        .notification-item {
+            transition: all 0.3s ease;
+        }
+        
+        .notification-item:hover {
+            transform: translateX(-5px);
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.6); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Mobile App Container -->
+    <div class="max-w-sm mx-auto bg-white min-h-screen relative overflow-hidden">
+        
+        <!-- Welcome/Landing Screen -->
+        <div id="welcome" class="screen hero-bg flex flex-col justify-center min-h-screen relative">
+            <!-- Background Elements -->
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute top-20 left-10 w-32 h-32 bg-white/10 rounded-full float-animation"></div>
+                <div class="absolute top-40 right-8 w-20 h-20 bg-white/10 rounded-full float-animation" style="animation-delay: 1s;"></div>
+                <div class="absolute bottom-32 left-1/4 w-16 h-16 bg-white/10 rounded-full float-animation" style="animation-delay: 2s;"></div>
+                <div class="absolute top-1/3 right-1/4 w-12 h-12 bg-white/10 rounded-full float-animation" style="animation-delay: 0.5s;"></div>
+            </div>
+            
+            <div class="relative z-10 p-8 text-center">
+                <!-- Logo and Brand -->
+                <div class="mb-12">
+                    <!-- Ultra Premium Logo -->
+                    <div class="mb-6 float-animation">
+                        <div class="relative inline-block">
+                            <!-- Main logo container with ultra-premium design -->
+                            <div class="w-32 h-32 bg-gradient-to-br from-white/30 via-white/20 to-white/5 backdrop-blur-2xl rounded-[2.5rem] border-3 border-white/50 flex items-center justify-center mx-auto mb-4 shadow-[0_20px_60px_rgba(0,0,0,0.3)] relative overflow-hidden">
+                                <!-- Multi-layer animated background -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-white/8 to-white/15 rounded-[2.5rem]"></div>
+                                <div class="absolute inset-2 bg-gradient-to-tr from-white/5 via-transparent to-white/10 rounded-[2rem] animate-pulse" style="animation-duration: 3s;"></div>
+                                
+                                <!-- Floating particles -->
+                                <div class="absolute top-3 right-4 w-2 h-2 bg-white/40 rounded-full animate-pulse"></div>
+                                <div class="absolute top-6 right-2 w-1.5 h-1.5 bg-white/30 rounded-full animate-pulse" style="animation-delay: 0.7s;"></div>
+                                <div class="absolute bottom-4 left-4 w-1.5 h-1.5 bg-white/35 rounded-full animate-pulse" style="animation-delay: 1.2s;"></div>
+                                <div class="absolute bottom-6 left-2 w-1 h-1 bg-white/25 rounded-full animate-pulse" style="animation-delay: 1.8s;"></div>
+                                
+                                <!-- Money-focused logo design -->
+                                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10">
+                                    <defs>
+                                        <!-- Advanced glow effects -->
+                                        <filter id="ultraGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                            <feGaussianBlur stdDeviation="1.5" result="innerGlow"/>
+                                            <feMerge> 
+                                                <feMergeNode in="coloredBlur"/>
+                                                <feMergeNode in="innerGlow"/>
+                                                <feMergeNode in="SourceGraphic"/>
+                                            </feMerge>
+                                        </filter>
+                                        
+                                        <!-- Premium gradients -->
+                                        <linearGradient id="coinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+                                            <stop offset="30%" style="stop-color:#f59e0b;stop-opacity:0.95" />
+                                            <stop offset="70%" style="stop-color:#d97706;stop-opacity:0.9" />
+                                            <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:0.85" />
+                                        </linearGradient>
+                                        
+                                        <linearGradient id="walletGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                                            <stop offset="50%" style="stop-color:#f8fafc;stop-opacity:0.95" />
+                                            <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:0.9" />
+                                        </linearGradient>
+                                        
+                                        <linearGradient id="rupeeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                                            <stop offset="50%" style="stop-color:#059669;stop-opacity:0.9" />
+                                            <stop offset="100%" style="stop-color:#047857;stop-opacity:0.8" />
+                                        </linearGradient>
+                                        
+                                        <!-- Animated shimmer effect -->
+                                        <linearGradient id="shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" style="stop-color:transparent" />
+                                            <stop offset="50%" style="stop-color:rgba(255,255,255,0.6)" />
+                                            <stop offset="100%" style="stop-color:transparent" />
+                                            <animateTransform attributeName="gradientTransform" type="translate" values="-100 0;100 0;-100 0" dur="3s" repeatCount="indefinite"/>
+                                        </linearGradient>
+                                    </defs>
+                                    
+                                    <!-- Digital Wallet Base -->
+                                    <rect x="8" y="20" width="48" height="32" rx="8" ry="8" 
+                                          fill="url(#walletGradient)" stroke="white" stroke-width="2" filter="url(#ultraGlow)"/>
+                                    
+                                    <!-- Wallet Card Slot -->
+                                    <rect x="12" y="24" width="40" height="4" rx="2" ry="2" 
+                                          fill="rgba(255,255,255,0.3)" />
+                                    
+                                    <!-- Central Rupee Symbol -->
+                                    <g transform="translate(32, 36)" filter="url(#ultraGlow)">
+                                        <!-- Rupee symbol paths -->
+                                        <path d="M-8 -8 L4 -8" stroke="url(#rupeeGradient)" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M-8 -4 L4 -4" stroke="url(#rupeeGradient)" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M-8 -8 L-8 8" stroke="url(#rupeeGradient)" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M-8 0 C-8 0 -4 0 0 0 C4 0 4 4 0 4 L-8 4" 
+                                              stroke="url(#rupeeGradient)" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                        <path d="M0 4 L6 8" stroke="url(#rupeeGradient)" stroke-width="3" stroke-linecap="round"/>
+                                    </g>
+                                    
+                                    <!-- Floating Coins -->
+                                    <circle cx="18" cy="14" r="6" fill="url(#coinGradient)" filter="url(#ultraGlow)">
+                                        <animate attributeName="cy" values="14;12;14" dur="3s" repeatCount="indefinite"/>
+                                    </circle>
+                                    <text x="18" y="18" text-anchor="middle" fill="white" font-size="8" font-weight="bold">₹</text>
+                                    
+                                    <circle cx="46" cy="16" r="5" fill="url(#coinGradient)" filter="url(#ultraGlow)">
+                                        <animate attributeName="cy" values="16;14;16" dur="3s" repeatCount="indefinite" begin="1s"/>
+                                    </circle>
+                                    <text x="46" y="20" text-anchor="middle" fill="white" font-size="7" font-weight="bold">₹</text>
+                                    
+                                    <circle cx="14" cy="54" r="4" fill="url(#coinGradient)" filter="url(#ultraGlow)">
+                                        <animate attributeName="cy" values="54;52;54" dur="3s" repeatCount="indefinite" begin="2s"/>
+                                    </circle>
+                                    <text x="14" y="57" text-anchor="middle" fill="white" font-size="6" font-weight="bold">₹</text>
+                                    
+                                    <circle cx="50" cy="56" r="4" fill="url(#coinGradient)" filter="url(#ultraGlow)">
+                                        <animate attributeName="cy" values="56;54;56" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+                                    </circle>
+                                    <text x="50" y="59" text-anchor="middle" fill="white" font-size="6" font-weight="bold">₹</text>
+                                    
+                                    <!-- Money Flow Lines -->
+                                    <path d="M24 14 Q32 10 40 16" stroke="rgba(251,191,36,0.6)" stroke-width="2" fill="none" stroke-dasharray="4,4">
+                                        <animate attributeName="stroke-dashoffset" values="0;8;0" dur="2s" repeatCount="indefinite"/>
+                                    </path>
+                                    
+                                    <path d="M18 54 Q32 58 46 56" stroke="rgba(251,191,36,0.6)" stroke-width="2" fill="none" stroke-dasharray="4,4">
+                                        <animate attributeName="stroke-dashoffset" values="0;8;0" dur="2s" repeatCount="indefinite" begin="1s"/>
+                                    </path>
+                                    
+                                    <!-- Digital Elements -->
+                                    <rect x="60" y="8" width="2" height="2" fill="rgba(16,185,129,0.8)" rx="1">
+                                        <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite"/>
+                                    </rect>
+                                    <rect x="2" y="12" width="2" height="2" fill="rgba(16,185,129,0.8)" rx="1">
+                                        <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
+                                    </rect>
+                                    <rect x="58" y="54" width="2" height="2" fill="rgba(16,185,129,0.8)" rx="1">
+                                        <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite" begin="1s"/>
+                                    </rect>
+                                    <rect x="4" y="58" width="2" height="2" fill="rgba(16,185,129,0.8)" rx="1">
+                                        <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite" begin="1.5s"/>
+                                    </rect>
+                                    
+                                    <!-- Shimmer overlay -->
+                                    <rect x="0" y="0" width="64" height="64" fill="url(#shimmer)" opacity="0.3"/>
+                                </svg>
+                            </div>
+                            
+                            <!-- Ultra-premium floating elements with advanced animations -->
+                            <div class="absolute -top-4 -right-4 w-10 h-10 bg-gradient-to-br from-yellow-300 via-yellow-400 to-amber-500 rounded-full flex items-center justify-center text-lg shadow-[0_8px_25px_rgba(251,191,36,0.4)] border-3 border-white/60 animate-bounce backdrop-blur-sm" style="animation-duration: 2.5s;">
+                                💡
+                                <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-full"></div>
+                            </div>
+                            
+                            <div class="absolute -bottom-3 -left-4 w-9 h-9 bg-gradient-to-br from-emerald-300 via-green-400 to-emerald-500 rounded-full flex items-center justify-center text-lg shadow-[0_8px_25px_rgba(16,185,129,0.4)] border-3 border-white/60 animate-bounce backdrop-blur-sm" style="animation-duration: 2.5s; animation-delay: 0.6s;">
+                                📱
+                                <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-full"></div>
+                            </div>
+                            
+                            <div class="absolute top-1/2 -right-5 w-8 h-8 bg-gradient-to-br from-blue-300 via-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-sm shadow-[0_8px_25px_rgba(59,130,246,0.4)] border-3 border-white/60 animate-bounce backdrop-blur-sm" style="animation-duration: 2.5s; animation-delay: 1.2s;">
+                                ⚡
+                                <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-full"></div>
+                            </div>
+                            
+                            <div class="absolute top-1/2 -left-5 w-7 h-7 bg-gradient-to-br from-purple-300 via-purple-400 to-violet-500 rounded-full flex items-center justify-center text-sm shadow-[0_8px_25px_rgba(147,51,234,0.4)] border-3 border-white/60 animate-bounce backdrop-blur-sm" style="animation-duration: 2.5s; animation-delay: 1.8s;">
+                                🎯
+                                <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-full"></div>
+                            </div>
+                            
+                            <!-- Additional premium orbital elements -->
+                            <div class="absolute top-2 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gradient-to-br from-pink-300 to-rose-400 rounded-full shadow-lg border-2 border-white/50 animate-pulse" style="animation-duration: 3s;">
+                                <div class="absolute inset-0 bg-white/30 rounded-full animate-ping" style="animation-duration: 3s;"></div>
+                            </div>
+                            
+                            <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-gradient-to-br from-cyan-300 to-teal-400 rounded-full shadow-lg border-2 border-white/50 animate-pulse" style="animation-duration: 3s; animation-delay: 1.5s;">
+                                <div class="absolute inset-0 bg-white/30 rounded-full animate-ping" style="animation-duration: 3s; animation-delay: 1.5s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <h1 class="text-4xl font-bold text-white mb-4 tracking-tight">Udhaari</h1>
+                    <p class="text-white/90 text-xl font-medium mb-2">Smart Finance for Smart Students</p>
+                    <p class="text-white/70 text-lg">Track • Save • Grow</p>
+                </div>
+                
+                <!-- Features Preview -->
+                <div class="space-y-4 mb-12">
+                    <div class="bg-white/15 backdrop-blur-lg rounded-2xl p-4 border border-white/20">
+                        <div class="flex items-center">
+                            <span class="text-3xl mr-4">📊</span>
+                            <div class="text-left">
+                                <h3 class="text-white font-semibold">Smart Insights</h3>
+                                <p class="text-white/80 text-sm">AI-powered spending analysis</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/15 backdrop-blur-lg rounded-2xl p-4 border border-white/20">
+                        <div class="flex items-center">
+                            <span class="text-3xl mr-4">🎯</span>
+                            <div class="text-left">
+                                <h3 class="text-white font-semibold">Goal Tracking</h3>
+                                <p class="text-white/80 text-sm">Save for what matters most</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/15 backdrop-blur-lg rounded-2xl p-4 border border-white/20">
+                        <div class="flex items-center">
+                            <span class="text-3xl mr-4">👥</span>
+                            <div class="text-left">
+                                <h3 class="text-white font-semibold">Split Bills</h3>
+                                <p class="text-white/80 text-sm">Share expenses with friends</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTA Button -->
+                <button onclick="showScreen('signin')" class="w-full bg-white text-purple-600 py-4 rounded-2xl font-bold text-lg hover:bg-gray-100 transition-all transform hover:scale-105 pulse-glow">
+                    Get Started Free 🚀
+                </button>
+                
+                <p class="text-white/60 text-sm mt-4">Join 10,000+ students managing money smartly</p>
+            </div>
+        </div>
+
+        <!-- Sign In Screen -->
+        <div id="signin" class="screen hidden p-8 flex flex-col justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+            <!-- Back Button -->
+            <button onclick="showScreen('welcome')" class="absolute top-6 left-6 p-3 rounded-full bg-white/80 backdrop-blur hover:bg-white transition-all">
+                <span class="text-xl">←</span>
+            </button>
+            
+            <div class="text-center mb-12">
+                <div class="text-6xl mb-6">🔐</div>
+                <h1 class="text-3xl font-bold gradient-text mb-3">Welcome Back!</h1>
+                <p class="text-gray-600 text-lg">Sign in to continue your financial journey</p>
+            </div>
+            
+            <!-- Sign In Options -->
+            <div class="space-y-6">
+                <!-- Google Sign In -->
+                <button onclick="signInWithGoogle()" class="w-full bg-white border-2 border-gray-200 p-4 rounded-2xl font-semibold text-gray-700 hover:border-blue-400 hover:shadow-lg transition-all card-shadow flex items-center justify-center">
+                    <svg class="w-6 h-6 mr-3" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Continue with Google
+                </button>
+                
+                <!-- Email Sign In -->
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-blue-50 text-gray-500">or</span>
+                    </div>
+                </div>
+                
+                <button onclick="showScreen('emailSignin')" class="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-4 rounded-2xl font-semibold hover:from-purple-600 hover:to-indigo-700 transition-all card-shadow">
+                    <span class="mr-2">📧</span>
+                    Continue with Email
+                </button>
+            </div>
+            
+            <!-- Benefits -->
+            <div class="mt-12 space-y-4">
+                <h3 class="text-center text-gray-700 font-semibold mb-6">Why students love Udhaari:</h3>
+                
+                <div class="flex items-center bg-white/60 backdrop-blur rounded-xl p-3">
+                    <span class="text-2xl mr-3">🔒</span>
+                    <div>
+                        <h4 class="font-medium text-gray-800">100% Secure</h4>
+                        <p class="text-gray-600 text-sm">Bank-level security for your data</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center bg-white/60 backdrop-blur rounded-xl p-3">
+                    <span class="text-2xl mr-3">⚡</span>
+                    <div>
+                        <h4 class="font-medium text-gray-800">Lightning Fast</h4>
+                        <p class="text-gray-600 text-sm">Track expenses in seconds</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center bg-white/60 backdrop-blur rounded-xl p-3">
+                    <span class="text-2xl mr-3">🎓</span>
+                    <div>
+                        <h4 class="font-medium text-gray-800">Student-First</h4>
+                        <p class="text-gray-600 text-sm">Built specifically for student life</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-center text-gray-500 text-sm mt-8">
+                By continuing, you agree to our 
+                <span class="text-blue-600 underline">Terms</span> and 
+                <span class="text-blue-600 underline">Privacy Policy</span>
+            </p>
+        </div>
+
+        <!-- Email Sign In Screen -->
+        <div id="emailSignin" class="screen hidden p-8 flex flex-col justify-center min-h-screen bg-gradient-to-br from-green-50 to-emerald-100">
+            <!-- Back Button -->
+            <button onclick="showScreen('signin')" class="absolute top-6 left-6 p-3 rounded-full bg-white/80 backdrop-blur hover:bg-white transition-all">
+                <span class="text-xl">←</span>
+            </button>
+            
+            <div class="text-center mb-8">
+                <div class="text-5xl mb-4">📧</div>
+                <h1 class="text-2xl font-bold text-gray-800 mb-2">Sign in with Email</h1>
+                <p class="text-gray-600">Enter your email to get started</p>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- Email Input -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Email Address</label>
+                    <input type="email" id="email" class="w-full p-4 border-2 border-gray-200 rounded-xl text-lg focus:border-green-400 focus:outline-none" placeholder="student@college.edu">
+                </div>
+                
+                <!-- Password Input -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Password</label>
+                    <input type="password" id="password" class="w-full p-4 border-2 border-gray-200 rounded-xl text-lg focus:border-green-400 focus:outline-none" placeholder="Enter your password">
+                </div>
+                
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="mr-2 rounded">
+                        <span class="text-gray-600 text-sm">Remember me</span>
+                    </label>
+                    <button class="text-green-600 text-sm font-medium hover:underline">
+                        Forgot password?
+                    </button>
+                </div>
+                
+                <!-- Sign In Button -->
+                <button onclick="signInWithEmail()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white p-4 rounded-xl font-semibold text-lg hover:from-green-600 hover:to-emerald-700 transition-all">
+                    Sign In 🚀
+                </button>
+                
+                <!-- Sign Up Link -->
+                <div class="text-center">
+                    <span class="text-gray-600">Don't have an account? </span>
+                    <button onclick="alert('Sign up feature coming soon! 🎉')" class="text-green-600 font-medium hover:underline">
+                        Sign up here
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Demo Account -->
+            <div class="mt-8 bg-white/60 backdrop-blur rounded-2xl p-4 border border-white/40">
+                <h3 class="font-semibold text-gray-800 mb-2 text-center">🎯 Try Demo Account</h3>
+                <p class="text-gray-600 text-sm text-center mb-3">Experience all features without signing up</p>
+                <button onclick="signInDemo()" class="w-full bg-blue-500 text-white py-3 rounded-xl font-medium hover:bg-blue-600 transition-colors">
+                    Continue as Demo User
+                </button>
+            </div>
+        </div>
+
+        <!-- Onboarding Screen -->
+        <div id="onboarding" class="screen hidden p-6 flex flex-col justify-center min-h-screen bg-gradient-to-br from-green-400 to-blue-500">
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4">💰</div>
+                <h1 class="text-3xl font-bold text-white mb-2">Welcome to Udhaari!</h1>
+                <p class="text-white/80 text-lg">Let's set up your financial profile</p>
+            </div>
+            
+            <div class="bg-white rounded-3xl p-6 card-shadow">
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Set Your Monthly Allowance</h2>
+                <div class="mb-6">
+                    <label class="block text-gray-600 mb-2">Monthly Budget</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 text-lg">₹</span>
+                        <input type="number" id="allowance" class="w-full pl-8 pr-4 py-4 border-2 border-gray-200 rounded-xl text-lg font-medium focus:border-green-400 focus:outline-none" placeholder="5000" value="5000">
+                    </div>
+                </div>
+                <button onclick="startApp()" class="w-full bg-green-500 text-white py-4 rounded-xl font-semibold text-lg hover:bg-green-600 transition-colors">
+                    Get Started 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- Home Dashboard -->
+        <div id="dashboard" class="screen hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-br from-indigo-600 via-purple-600 to-blue-700 p-6 pb-12 relative overflow-hidden">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute top-10 left-10 w-20 h-20 bg-white rounded-full"></div>
+                    <div class="absolute top-32 right-8 w-12 h-12 bg-white rounded-full"></div>
+                    <div class="absolute bottom-10 left-1/3 w-8 h-8 bg-white rounded-full"></div>
+                </div>
+                
+                <div class="relative z-10">
+                    <div class="flex justify-between items-center mb-8">
+                        <div class="flex items-center">
+                            <!-- Ultra-premium mini logo for dashboard -->
+                            <div class="w-16 h-16 bg-gradient-to-br from-white/35 via-white/25 to-white/10 backdrop-blur-2xl rounded-[1.25rem] border-3 border-white/50 flex items-center justify-center mr-4 shadow-[0_12px_40px_rgba(0,0,0,0.25)] relative overflow-hidden">
+                                <!-- Multi-layer mini background -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-white/10 to-white/15 rounded-[1.25rem]"></div>
+                                <div class="absolute inset-1 bg-gradient-to-tr from-white/8 via-transparent to-white/12 rounded-[1rem] animate-pulse" style="animation-duration: 3s;"></div>
+                                
+                                <!-- Mini floating particles -->
+                                <div class="absolute top-1.5 right-2 w-1.5 h-1.5 bg-white/40 rounded-full animate-pulse"></div>
+                                <div class="absolute top-2.5 right-1 w-1 h-1 bg-white/30 rounded-full animate-pulse" style="animation-delay: 0.7s;"></div>
+                                <div class="absolute bottom-2 left-2 w-1 h-1 bg-white/35 rounded-full animate-pulse" style="animation-delay: 1.2s;"></div>
+                                
+                                <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10">
+                                    <defs>
+                                        <!-- Mini glow effect -->
+                                        <filter id="miniUltraGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                            <feGaussianBlur stdDeviation="1" result="innerGlow"/>
+                                            <feMerge> 
+                                                <feMergeNode in="coloredBlur"/>
+                                                <feMergeNode in="innerGlow"/>
+                                                <feMergeNode in="SourceGraphic"/>
+                                            </feMerge>
+                                        </filter>
+                                        
+                                        <linearGradient id="miniCoinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+                                            <stop offset="50%" style="stop-color:#f59e0b;stop-opacity:0.95" />
+                                            <stop offset="100%" style="stop-color:#d97706;stop-opacity:0.9" />
+                                        </linearGradient>
+                                        
+                                        <linearGradient id="miniWalletGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                                            <stop offset="50%" style="stop-color:#f8fafc;stop-opacity:0.95" />
+                                            <stop offset="100%" style="stop-color:#e2e8f0;stop-opacity:0.9" />
+                                        </linearGradient>
+                                        
+                                        <linearGradient id="miniRupeeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+                                            <stop offset="50%" style="stop-color:#059669;stop-opacity:0.9" />
+                                            <stop offset="100%" style="stop-color:#047857;stop-opacity:0.8" />
+                                        </linearGradient>
+                                    </defs>
+                                    
+                                    <!-- Mini Digital Wallet Base -->
+                                    <rect x="12" y="24" width="40" height="24" rx="6" ry="6" 
+                                          fill="url(#miniWalletGradient)" stroke="white" stroke-width="1.5" filter="url(#miniUltraGlow)"/>
+                                    
+                                    <!-- Mini Wallet Card Slot -->
+                                    <rect x="16" y="28" width="32" height="3" rx="1.5" ry="1.5" 
+                                          fill="rgba(255,255,255,0.3)" />
+                                    
+                                    <!-- Mini Central Rupee Symbol -->
+                                    <g transform="translate(32, 36)" filter="url(#miniUltraGlow)">
+                                        <path d="M-6 -6 L3 -6" stroke="url(#miniRupeeGradient)" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M-6 -3 L3 -3" stroke="url(#miniRupeeGradient)" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M-6 -6 L-6 6" stroke="url(#miniRupeeGradient)" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M-6 0 C-6 0 -3 0 0 0 C3 0 3 3 0 3 L-6 3" 
+                                              stroke="url(#miniRupeeGradient)" stroke-width="2" stroke-linecap="round" fill="none"/>
+                                        <path d="M0 3 L4 6" stroke="url(#miniRupeeGradient)" stroke-width="2" stroke-linecap="round"/>
+                                    </g>
+                                    
+                                    <!-- Mini Floating Coins -->
+                                    <circle cx="20" cy="16" r="4" fill="url(#miniCoinGradient)" filter="url(#miniUltraGlow)">
+                                        <animate attributeName="cy" values="16;14;16" dur="3s" repeatCount="indefinite"/>
+                                    </circle>
+                                    <text x="20" y="19" text-anchor="middle" fill="white" font-size="6" font-weight="bold">₹</text>
+                                    
+                                    <circle cx="44" cy="18" r="3" fill="url(#miniCoinGradient)" filter="url(#miniUltraGlow)">
+                                        <animate attributeName="cy" values="18;16;18" dur="3s" repeatCount="indefinite" begin="1s"/>
+                                    </circle>
+                                    <text x="44" y="21" text-anchor="middle" fill="white" font-size="5" font-weight="bold">₹</text>
+                                    
+                                    <circle cx="18" cy="52" r="3" fill="url(#miniCoinGradient)" filter="url(#miniUltraGlow)">
+                                        <animate attributeName="cy" values="52;50;52" dur="3s" repeatCount="indefinite" begin="2s"/>
+                                    </circle>
+                                    <text x="18" y="55" text-anchor="middle" fill="white" font-size="5" font-weight="bold">₹</text>
+                                    
+                                    <circle cx="46" cy="54" r="3" fill="url(#miniCoinGradient)" filter="url(#miniUltraGlow)">
+                                        <animate attributeName="cy" values="54;52;54" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+                                    </circle>
+                                    <text x="46" y="57" text-anchor="middle" fill="white" font-size="5" font-weight="bold">₹</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <h1 class="text-white text-2xl font-bold">Hi, Student! 👋</h1>
+                                <p class="text-white/80 text-lg">Let's manage your money smartly</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button onclick="showScreen('notifications')" class="bg-white/20 backdrop-blur p-3 rounded-2xl hover:bg-white/30 transition-all">
+                                <span class="text-white text-xl">🔔</span>
+                            </button>
+                            <div class="bg-white/20 backdrop-blur p-3 rounded-2xl">
+                                <span class="text-white text-xl">⚡</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Budget Progress Card -->
+                    <div class="bg-white/15 backdrop-blur-lg rounded-3xl p-6 border border-white/20">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-white/70 text-sm font-medium">BUDGET REMAINING</span>
+                                <div class="text-white font-bold text-3xl" id="budget-left">₹3,200</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-white/70 text-sm">This Month</div>
+                                <div class="text-white font-semibold text-lg">₹1,800 spent</div>
+                            </div>
+                        </div>
+                        <div class="bg-white/20 rounded-full h-4 mb-3">
+                            <div id="budget-progress" class="bg-gradient-to-r from-green-400 to-emerald-500 rounded-full h-4 progress-bar shadow-lg" style="width: 64%"></div>
+                        </div>
+                        <div class="flex justify-between text-white/80 text-sm">
+                            <span>64% remaining</span>
+                            <span>18 days left</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="px-6 -mt-8 mb-6 relative z-20">
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl p-4 card-shadow text-center">
+                        <div class="text-2xl font-bold text-green-600 mb-1">₹450</div>
+                        <div class="text-gray-500 text-xs font-medium">This Week</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 card-shadow text-center">
+                        <div class="text-2xl font-bold text-blue-600 mb-1">12</div>
+                        <div class="text-gray-500 text-xs font-medium">Transactions</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 card-shadow text-center">
+                        <div class="text-2xl font-bold text-purple-600 mb-1">₹180</div>
+                        <div class="text-gray-500 text-xs font-medium">Daily Avg</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="px-6 mb-6">
+                <h3 class="text-gray-800 font-semibold mb-4 text-lg">Quick Actions</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="showScreen('addExpense')" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-5 rounded-2xl font-semibold card-shadow hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+                        <div class="text-3xl mb-2">💸</div>
+                        <div>Add Expense</div>
+                    </button>
+                    <button onclick="showScreen('groupSplit')" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white p-5 rounded-2xl font-semibold card-shadow hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+                        <div class="text-3xl mb-2">🧾</div>
+                        <div>Split Bill</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Online Payments & Cashback -->
+            <div class="px-6 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-gray-800 font-semibold text-lg">Pay Online & Earn</h3>
+                    <span class="text-xs bg-red-500 text-white px-2 py-1 rounded-full font-medium animate-pulse">HOT OFFERS</span>
+                </div>
+                
+                <!-- Featured Cashback Offer -->
+                <div class="bg-gradient-to-r from-orange-400 via-red-500 to-pink-500 rounded-2xl p-4 mb-4 text-white card-shadow relative overflow-hidden">
+                    <div class="absolute top-2 right-2 bg-white/20 backdrop-blur px-2 py-1 rounded-full text-xs font-bold">
+                        LIMITED TIME
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">🔥 Super Cashback</h4>
+                            <p class="text-white/90 text-sm mb-2">Get up to ₹500 cashback on food orders</p>
+                            <div class="flex items-center">
+                                <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-sm font-semibold">
+                                    Use: STUDENT500
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold">25%</div>
+                            <div class="text-white/80 text-sm">Cashback</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Options Grid -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="showScreen('onlinePayments')" class="bg-white border-2 border-gray-200 p-4 rounded-xl hover:border-blue-400 transition-all card-shadow">
+                        <div class="text-2xl mb-2">📱</div>
+                        <div class="font-semibold text-gray-800 text-sm">UPI Pay</div>
+                        <div class="text-green-600 text-xs font-medium">₹10 cashback</div>
+                    </button>
+                    <button onclick="showScreen('onlinePayments')" class="bg-white border-2 border-gray-200 p-4 rounded-xl hover:border-purple-400 transition-all card-shadow">
+                        <div class="text-2xl mb-2">💳</div>
+                        <div class="font-semibold text-gray-800 text-sm">Card Pay</div>
+                        <div class="text-purple-600 text-xs font-medium">2% rewards</div>
+                    </button>
+                    <button onclick="showScreen('onlinePayments')" class="bg-white border-2 border-gray-200 p-4 rounded-xl hover:border-green-400 transition-all card-shadow">
+                        <div class="text-2xl mb-2">🏪</div>
+                        <div class="font-semibold text-gray-800 text-sm">Food Orders</div>
+                        <div class="text-green-600 text-xs font-medium">15% off</div>
+                    </button>
+                    <button onclick="showScreen('onlinePayments')" class="bg-white border-2 border-gray-200 p-4 rounded-xl hover:border-indigo-400 transition-all card-shadow">
+                        <div class="text-2xl mb-2">🚗</div>
+                        <div class="font-semibold text-gray-800 text-sm">Cab Rides</div>
+                        <div class="text-indigo-600 text-xs font-medium">₹50 off</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Savings Goal -->
+            <div class="px-6 mb-20">
+                <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-3xl p-6 border border-purple-100">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-lg">Savings Goal</h3>
+                            <p class="text-gray-600 text-sm">New Phone 📱</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-purple-600">16%</div>
+                            <div class="text-gray-500 text-sm">Complete</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="flex justify-between text-sm text-gray-600 mb-2">
+                            <span class="font-medium">₹2,400 saved</span>
+                            <span>₹15,000 goal</span>
+                        </div>
+                        <div class="bg-gray-200 rounded-full h-3">
+                            <div class="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-full h-3 shadow-sm" style="width: 16%"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-gray-600 text-sm">₹12,600 to go</p>
+                        <button class="bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-purple-600 transition-colors">
+                            Add ₹100
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="fixed bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-sm bg-white border-t border-gray-200 px-6 py-3">
+                <div class="flex justify-around">
+                    <button class="flex flex-col items-center py-2 text-green-600">
+                        <span class="text-xl mb-1">🏠</span>
+                        <span class="text-xs font-medium">Home</span>
+                    </button>
+                    <button onclick="showScreen('addExpense')" class="flex flex-col items-center py-2 text-gray-400">
+                        <span class="text-xl mb-1">➕</span>
+                        <span class="text-xs">Add</span>
+                    </button>
+                    <button onclick="showScreen('insights')" class="flex flex-col items-center py-2 text-gray-400">
+                        <span class="text-xl mb-1">📊</span>
+                        <span class="text-xs">Insights</span>
+                    </button>
+                    <button onclick="showScreen('onlinePayments')" class="flex flex-col items-center py-2 text-gray-400">
+                        <span class="text-xl mb-1">💳</span>
+                        <span class="text-xs">Pay</span>
+                    </button>
+                    <button onclick="showScreen('notifications')" class="flex flex-col items-center py-2 text-gray-400">
+                        <span class="text-xl mb-1">🔔</span>
+                        <span class="text-xs">Alerts</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Expense Screen -->
+        <div id="addExpense" class="screen hidden p-6">
+            <div class="flex items-center mb-6">
+                <button onclick="showScreen('dashboard')" class="mr-4 p-2 rounded-full hover:bg-gray-100">
+                    <span class="text-xl">←</span>
+                </button>
+                <h1 class="text-xl font-semibold text-gray-800">Add Expense</h1>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Amount -->
+                <div>
+                    <label class="block text-gray-600 mb-2 font-medium">Amount</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 text-lg">₹</span>
+                        <input type="number" id="expense-amount" class="w-full pl-8 pr-4 py-4 border-2 border-gray-200 rounded-xl text-lg font-medium focus:border-green-400 focus:outline-none" placeholder="0">
+                    </div>
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <label class="block text-gray-600 mb-3 font-medium">Category</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="selectCategory('food')" class="category-btn bg-white border-2 border-gray-200 p-4 rounded-xl text-center hover:border-green-400 transition-colors" data-category="food">
+                            <div class="text-2xl mb-1">🍔</div>
+                            <div class="font-medium text-gray-700">Food</div>
+                        </button>
+                        <button onclick="selectCategory('hostel')" class="category-btn bg-white border-2 border-gray-200 p-4 rounded-xl text-center hover:border-green-400 transition-colors" data-category="hostel">
+                            <div class="text-2xl mb-1">🏠</div>
+                            <div class="font-medium text-gray-700">Hostel</div>
+                        </button>
+                        <button onclick="selectCategory('travel')" class="category-btn bg-white border-2 border-gray-200 p-4 rounded-xl text-center hover:border-green-400 transition-colors" data-category="travel">
+                            <div class="text-2xl mb-1">🚕</div>
+                            <div class="font-medium text-gray-700">Travel</div>
+                        </button>
+                        <button onclick="selectCategory('outing')" class="category-btn bg-white border-2 border-gray-200 p-4 rounded-xl text-center hover:border-green-400 transition-colors" data-category="outing">
+                            <div class="text-2xl mb-1">🎉</div>
+                            <div class="font-medium text-gray-700">Outing</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Note -->
+                <div>
+                    <label class="block text-gray-600 mb-2 font-medium">Note (Optional)</label>
+                    <textarea id="expense-note" class="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-green-400 focus:outline-none resize-none" rows="3" placeholder="What did you spend on?"></textarea>
+                </div>
+
+                <!-- Add Button -->
+                <button onclick="addExpense()" class="w-full bg-green-500 text-white py-4 rounded-xl font-semibold text-lg hover:bg-green-600 transition-colors">
+                    Add Expense ✅
+                </button>
+            </div>
+        </div>
+
+        <!-- Group Split Screen -->
+        <div id="groupSplit" class="screen hidden p-6">
+            <div class="flex items-center mb-6">
+                <button onclick="showScreen('dashboard')" class="mr-4 p-2 rounded-full hover:bg-gray-100">
+                    <span class="text-xl">←</span>
+                </button>
+                <h1 class="text-xl font-semibold text-gray-800">Split Bill</h1>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Bill Amount -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <label class="block text-gray-600 mb-2 font-medium">Total Bill Amount</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 text-lg">₹</span>
+                        <input type="number" id="bill-amount" class="w-full pl-8 pr-4 py-4 border-2 border-gray-200 rounded-xl text-lg font-medium focus:border-blue-400 focus:outline-none" placeholder="0" oninput="calculateSplit()">
+                    </div>
+                </div>
+
+                <!-- Group Members -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-medium text-gray-800">Group Members</h3>
+                        <button onclick="addMember()" class="text-blue-500 font-medium">+ Add</button>
+                    </div>
+                    <div id="members-list" class="space-y-2">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                            <div class="flex items-center">
+                                <span class="text-xl mr-3">👤</span>
+                                <span class="font-medium">You</span>
+                            </div>
+                            <span class="text-green-600 font-medium">Host</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                            <div class="flex items-center">
+                                <span class="text-xl mr-3">👤</span>
+                                <span class="font-medium">Rahul</span>
+                            </div>
+                            <button class="text-red-500 text-sm">Remove</button>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+                            <div class="flex items-center">
+                                <span class="text-xl mr-3">👤</span>
+                                <span class="font-medium">Priya</span>
+                            </div>
+                            <button class="text-red-500 text-sm">Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Split Result -->
+                <div id="split-result" class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-4 text-white card-shadow">
+                    <h3 class="font-semibold mb-3">Split Result</h3>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold mb-1" id="per-person">₹0</div>
+                        <div class="text-white/80">per person</div>
+                    </div>
+                    <div class="mt-4 space-y-2" id="who-owes">
+                        <div class="flex justify-between items-center">
+                            <span>Rahul owes you:</span>
+                            <span class="font-semibold">₹0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Priya owes you:</span>
+                            <span class="font-semibold">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Split Button -->
+                <button onclick="createSplit()" class="w-full bg-blue-500 text-white py-4 rounded-xl font-semibold text-lg hover:bg-blue-600 transition-colors">
+                    Create Split 💰
+                </button>
+            </div>
+        </div>
+
+        <!-- Online Payments Screen -->
+        <div id="onlinePayments" class="screen hidden p-6">
+            <div class="flex items-center mb-6">
+                <button onclick="showScreen('dashboard')" class="mr-4 p-2 rounded-full hover:bg-gray-100">
+                    <span class="text-xl">←</span>
+                </button>
+                <h1 class="text-xl font-semibold text-gray-800">Online Payments</h1>
+            </div>
+
+            <!-- Active Offers Banner -->
+            <div class="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-4 mb-6 text-white relative overflow-hidden">
+                <div class="absolute -top-2 -right-2 w-16 h-16 bg-white/20 rounded-full"></div>
+                <div class="absolute -bottom-3 -left-3 w-12 h-12 bg-white/10 rounded-full"></div>
+                <div class="relative z-10">
+                    <h3 class="font-bold text-lg mb-2">🎉 Active Cashback Offers</h3>
+                    <p class="text-white/90 text-sm">Save more on every transaction!</p>
+                </div>
+            </div>
+
+            <!-- Payment Categories -->
+            <div class="space-y-6">
+                <!-- Food & Dining -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🍔</span>
+                            <h3 class="font-semibold text-gray-800">Food & Dining</h3>
+                        </div>
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium">Up to 25% off</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="border border-gray-200 rounded-xl p-3 hover:border-orange-400 transition-colors cursor-pointer">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-gray-800">Swiggy</span>
+                                <span class="text-orange-500 text-sm font-bold">20% OFF</span>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-2">Free delivery + extra discount</p>
+                            <div class="bg-orange-50 px-2 py-1 rounded text-xs text-orange-600 font-medium">STUDENT20</div>
+                        </div>
+                        <div class="border border-gray-200 rounded-xl p-3 hover:border-red-400 transition-colors cursor-pointer">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-gray-800">Zomato</span>
+                                <span class="text-red-500 text-sm font-bold">25% OFF</span>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-2">On orders above ₹199</p>
+                            <div class="bg-red-50 px-2 py-1 rounded text-xs text-red-600 font-medium">SAVE25</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transportation -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🚗</span>
+                            <h3 class="font-semibold text-gray-800">Transportation</h3>
+                        </div>
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-medium">₹100 cashback</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="border border-gray-200 rounded-xl p-3 hover:border-green-400 transition-colors cursor-pointer">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-gray-800">Ola</span>
+                                <span class="text-green-500 text-sm font-bold">₹50 OFF</span>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-2">First 3 rides</p>
+                            <div class="bg-green-50 px-2 py-1 rounded text-xs text-green-600 font-medium">NEWUSER50</div>
+                        </div>
+                        <div class="border border-gray-200 rounded-xl p-3 hover:border-black transition-colors cursor-pointer">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-gray-800">Uber</span>
+                                <span class="text-gray-800 text-sm font-bold">₹75 OFF</span>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-2">On rides above ₹150</p>
+                            <div class="bg-gray-100 px-2 py-1 rounded text-xs text-gray-600 font-medium">RIDE75</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPI & Digital Payments -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">📱</span>
+                            <h3 class="font-semibold text-gray-800">UPI & Digital Payments</h3>
+                        </div>
+                        <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-medium">Instant rewards</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="border border-gray-200 rounded-xl p-3 hover:border-blue-400 transition-colors cursor-pointer">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-blue-600 font-bold text-sm">GP</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-gray-800">Google Pay</div>
+                                        <div class="text-gray-600 text-xs">₹10 cashback on every transaction</div>
+                                    </div>
+                                </div>
+                                <div class="text-blue-600 font-bold">₹10</div>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-xl p-3 hover:border-purple-400 transition-colors cursor-pointer">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-purple-600 font-bold text-sm">PP</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-gray-800">PhonePe</div>
+                                        <div class="text-gray-600 text-xs">Scratch cards on payments</div>
+                                    </div>
+                                </div>
+                                <div class="text-purple-600 font-bold">🎁</div>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-xl p-3 hover:border-indigo-400 transition-colors cursor-pointer">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center mr-3">
+                                        <span class="text-indigo-600 font-bold text-sm">PT</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-gray-800">Paytm</div>
+                                        <div class="text-gray-600 text-xs">2% cashback on bill payments</div>
+                                    </div>
+                                </div>
+                                <div class="text-indigo-600 font-bold">2%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Pay Button -->
+                <div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-6 text-white text-center card-shadow">
+                    <h3 class="font-bold text-lg mb-2">Ready to Save Money? 💰</h3>
+                    <p class="text-white/90 text-sm mb-4">Start using these offers and track your savings!</p>
+                    <button onclick="alert('Redirecting to payment app! 🚀'); showScreen('dashboard');" class="bg-white text-green-600 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors">
+                        Start Saving Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights & Analytics Screen -->
+        <div id="insights" class="screen hidden p-6">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                    <button onclick="showScreen('dashboard')" class="mr-4 p-2 rounded-full hover:bg-gray-100">
+                        <span class="text-xl">←</span>
+                    </button>
+                    <h1 class="text-xl font-semibold text-gray-800">Spending Insights</h1>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="changeTimeframe('week')" id="week-btn" class="timeframe-btn bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">Week</button>
+                    <button onclick="changeTimeframe('month')" id="month-btn" class="timeframe-btn bg-gray-200 text-gray-600 px-3 py-1 rounded-full text-sm font-medium">Month</button>
+                </div>
+            </div>
+
+            <div class="space-y-6 mb-20">
+                <!-- Real-time Spending Alert -->
+                <div class="bg-gradient-to-r from-red-400 to-pink-500 rounded-2xl p-4 text-white card-shadow">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-3">🚨</span>
+                            <h3 class="font-bold">Real-time Alert</h3>
+                        </div>
+                        <div class="text-xs bg-white/20 backdrop-blur px-2 py-1 rounded-full">LIVE</div>
+                    </div>
+                    <p class="text-white/90 text-sm mb-2">You're spending 40% faster than usual this week!</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-white/80 text-sm">Current pace: ₹64/day</span>
+                        <span class="text-white font-semibold">vs ₹45 avg</span>
+                    </div>
+                </div>
+
+                <!-- Spending Breakdown Chart -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <h3 class="font-semibold text-gray-800 mb-4">Category Breakdown</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-orange-500 rounded-full mr-3"></div>
+                                <span class="text-gray-700">Food & Dining</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-gray-600 text-sm mr-2">₹720</span>
+                                <span class="text-orange-500 font-semibold">45%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-orange-500 rounded-full h-2" style="width: 45%"></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-blue-500 rounded-full mr-3"></div>
+                                <span class="text-gray-700">Transportation</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-gray-600 text-sm mr-2">₹480</span>
+                                <span class="text-blue-500 font-semibold">30%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-500 rounded-full h-2" style="width: 30%"></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-purple-500 rounded-full mr-3"></div>
+                                <span class="text-gray-700">Entertainment</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-gray-600 text-sm mr-2">₹240</span>
+                                <span class="text-purple-500 font-semibold">15%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-500 rounded-full h-2" style="width: 15%"></div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 bg-green-500 rounded-full mr-3"></div>
+                                <span class="text-gray-700">Others</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-gray-600 text-sm mr-2">₹160</span>
+                                <span class="text-green-500 font-semibold">10%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-500 rounded-full h-2" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spending Trends -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <h3 class="font-semibold text-gray-800 mb-4">Weekly Spending Trend</h3>
+                    <div class="flex items-end justify-between h-32 mb-4">
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-500 rounded-t w-8 mb-2" style="height: 60px;"></div>
+                            <span class="text-xs text-gray-600">Mon</span>
+                            <span class="text-xs font-semibold text-gray-800">₹45</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-500 rounded-t w-8 mb-2" style="height: 80px;"></div>
+                            <span class="text-xs text-gray-600">Tue</span>
+                            <span class="text-xs font-semibold text-gray-800">₹60</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-500 rounded-t w-8 mb-2" style="height: 40px;"></div>
+                            <span class="text-xs text-gray-600">Wed</span>
+                            <span class="text-xs font-semibold text-gray-800">₹30</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-red-500 rounded-t w-8 mb-2" style="height: 100px;"></div>
+                            <span class="text-xs text-gray-600">Thu</span>
+                            <span class="text-xs font-semibold text-gray-800">₹75</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-500 rounded-t w-8 mb-2" style="height: 70px;"></div>
+                            <span class="text-xs text-gray-600">Fri</span>
+                            <span class="text-xs font-semibold text-gray-800">₹52</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-orange-500 rounded-t w-8 mb-2" style="height: 90px;"></div>
+                            <span class="text-xs text-gray-600">Sat</span>
+                            <span class="text-xs font-semibold text-gray-800">₹68</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-green-500 rounded-t w-8 mb-2" style="height: 50px;"></div>
+                            <span class="text-xs text-gray-600">Sun</span>
+                            <span class="text-xs font-semibold text-gray-800">₹38</span>
+                        </div>
+                    </div>
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3">
+                        <div class="flex items-center">
+                            <span class="text-yellow-600 mr-2">⚡</span>
+                            <span class="text-yellow-800 text-sm font-medium">Thursday was your highest spending day!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Insights -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <h3 class="font-semibold text-gray-800 mb-4">💡 Smart Insights</h3>
+                    <div class="space-y-3">
+                        <div class="bg-green-50 border border-green-200 rounded-xl p-3">
+                            <div class="flex items-start">
+                                <span class="text-green-600 mr-3 text-lg">📈</span>
+                                <div>
+                                    <h4 class="font-medium text-green-800 mb-1">Spending Pattern</h4>
+                                    <p class="text-green-700 text-sm">You spend 60% more on weekends. Consider meal prep to save ₹200/week.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+                            <div class="flex items-start">
+                                <span class="text-blue-600 mr-3 text-lg">🎯</span>
+                                <div>
+                                    <h4 class="font-medium text-blue-800 mb-1">Budget Optimization</h4>
+                                    <p class="text-blue-700 text-sm">You're on track! At current pace, you'll save ₹800 this month.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-purple-50 border border-purple-200 rounded-xl p-3">
+                            <div class="flex items-start">
+                                <span class="text-purple-600 mr-3 text-lg">🔮</span>
+                                <div>
+                                    <h4 class="font-medium text-purple-800 mb-1">Prediction</h4>
+                                    <p class="text-purple-700 text-sm">Based on trends, you'll likely spend ₹2,100 this month vs ₹2,500 budget.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison with Peers -->
+                <div class="bg-white rounded-2xl p-4 card-shadow">
+                    <h3 class="font-semibold text-gray-800 mb-4">📊 Peer Comparison</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700">Your Average</span>
+                            <span class="font-semibold text-gray-800">₹64/day</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700">College Average</span>
+                            <span class="font-semibold text-gray-600">₹78/day</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-green-500 rounded-full h-3 flex items-center justify-end pr-2" style="width: 82%">
+                                <span class="text-white text-xs font-bold">You're doing great! 18% below average</span>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 border border-green-200 rounded-xl p-3 text-center">
+                            <span class="text-green-600 font-semibold">🏆 You're in the top 30% of savers in your college!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Recommendations -->
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-4 text-white card-shadow">
+                    <h3 class="font-bold text-lg mb-4">🎯 Recommended Actions</h3>
+                    <div class="space-y-3">
+                        <div class="bg-white/10 backdrop-blur rounded-xl p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium">Reduce food delivery</span>
+                                <span class="text-sm bg-white/20 px-2 py-1 rounded-full">Save ₹300/week</span>
+                            </div>
+                            <p class="text-white/80 text-sm">Cook 2 more meals at home instead of ordering</p>
+                        </div>
+                        
+                        <div class="bg-white/10 backdrop-blur rounded-xl p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium">Use student discounts</span>
+                                <span class="text-sm bg-white/20 px-2 py-1 rounded-full">Save ₹150/month</span>
+                            </div>
+                            <p class="text-white/80 text-sm">Apply student ID for transport and entertainment</p>
+                        </div>
+                        
+                        <button onclick="alert('Setting up automatic savings! 🎉'); showScreen('dashboard');" class="w-full bg-white text-indigo-600 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-colors mt-4">
+                            Set Up Auto-Save Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Screen -->
+        <div id="notifications" class="screen hidden p-6">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                    <button onclick="showScreen('dashboard')" class="mr-4 p-2 rounded-full hover:bg-gray-100">
+                        <span class="text-xl">←</span>
+                    </button>
+                    <h1 class="text-xl font-semibold text-gray-800">Alerts & Tips</h1>
+                </div>
+                <button onclick="clearAllNotifications()" class="bg-red-500 text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-red-600 transition-colors">
+                    Clear All
+                </button>
+            </div>
+
+            <div id="notifications-container" class="space-y-4">
+                <!-- Budget Warning -->
+                <div class="notification-item bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-4 text-white card-shadow">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">⚠️</span>
+                        <h3 class="font-semibold">Budget Alert</h3>
+                    </div>
+                    <p class="text-white/90">You've spent 75% of your budget this month! Consider reducing expenses.</p>
+                </div>
+
+                <!-- Savings Tip -->
+                <div class="notification-item bg-white rounded-2xl p-4 card-shadow border-l-4 border-green-500">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">💡</span>
+                        <h3 class="font-semibold text-gray-800">Smart Tip</h3>
+                    </div>
+                    <p class="text-gray-600">Try cooking at hostel instead of ordering food. You could save ₹200-300 per week!</p>
+                </div>
+
+                <!-- Goal Progress -->
+                <div class="notification-item bg-white rounded-2xl p-4 card-shadow border-l-4 border-purple-500">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">🎯</span>
+                        <h3 class="font-semibold text-gray-800">Goal Update</h3>
+                    </div>
+                    <p class="text-gray-600">Great job! You're 16% closer to your new phone goal. Keep saving ₹800 monthly!</p>
+                </div>
+
+                <!-- Weekly Summary -->
+                <div class="notification-item bg-white rounded-2xl p-4 card-shadow border-l-4 border-blue-500">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">📊</span>
+                        <h3 class="font-semibold text-gray-800">Weekly Summary</h3>
+                    </div>
+                    <p class="text-gray-600">This week you spent ₹450. That's ₹50 less than last week. Well done! 🎉</p>
+                </div>
+
+                <!-- Friend Request -->
+                <div class="notification-item bg-white rounded-2xl p-4 card-shadow border-l-4 border-indigo-500">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">👥</span>
+                        <h3 class="font-semibold text-gray-800">Split Request</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">Rahul added you to "Dinner at Cafe Coffee Day" - ₹120 per person</p>
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-green-500 text-white py-2 rounded-lg font-medium">Accept</button>
+                        <button class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg font-medium">Decline</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 'welcome';
+        let selectedCategory = '';
+        let monthlyAllowance = 5000;
+        let totalSpent = 1800;
+        let isSignedIn = false;
+
+        function showScreen(screenName) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            
+            // Show selected screen
+            document.getElementById(screenName).classList.remove('hidden');
+            document.getElementById(screenName).classList.add('slide-up');
+            
+            currentScreen = screenName;
+        }
+
+        function signInWithGoogle() {
+            // Simulate Google OAuth flow
+            const loadingMessage = document.createElement('div');
+            loadingMessage.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+            loadingMessage.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 text-center card-shadow">
+                    <div class="text-4xl mb-4">🔄</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Connecting to Google...</h3>
+                    <p class="text-gray-600 text-sm">Please wait while we authenticate you</p>
+                </div>
+            `;
+            document.body.appendChild(loadingMessage);
+            
+            setTimeout(() => {
+                document.body.removeChild(loadingMessage);
+                isSignedIn = true;
+                alert('Successfully signed in with Google! 🎉');
+                showScreen('onboarding');
+            }, 2000);
+        }
+
+        function signInWithEmail() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+            
+            // Simulate email sign in
+            const loadingMessage = document.createElement('div');
+            loadingMessage.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+            loadingMessage.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 text-center card-shadow">
+                    <div class="text-4xl mb-4">🔐</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Signing you in...</h3>
+                    <p class="text-gray-600 text-sm">Verifying your credentials</p>
+                </div>
+            `;
+            document.body.appendChild(loadingMessage);
+            
+            setTimeout(() => {
+                document.body.removeChild(loadingMessage);
+                isSignedIn = true;
+                alert('Successfully signed in! Welcome back! 🎉');
+                showScreen('onboarding');
+            }, 1500);
+        }
+
+        function signInDemo() {
+            // Demo account sign in
+            const loadingMessage = document.createElement('div');
+            loadingMessage.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50';
+            loadingMessage.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 text-center card-shadow">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Setting up demo account...</h3>
+                    <p class="text-gray-600 text-sm">Loading sample data for you to explore</p>
+                </div>
+            `;
+            document.body.appendChild(loadingMessage);
+            
+            setTimeout(() => {
+                document.body.removeChild(loadingMessage);
+                isSignedIn = true;
+                alert('Welcome to Udhaari Demo! 🎉 Explore all features with sample data.');
+                showScreen('onboarding');
+            }, 1500);
+        }
+
+        function startApp() {
+            const allowanceInput = document.getElementById('allowance');
+            monthlyAllowance = parseInt(allowanceInput.value) || 5000;
+            
+            // Update dashboard with new allowance
+            updateBudgetDisplay();
+            
+            // Show success animation
+            const successMessage = document.createElement('div');
+            successMessage.className = 'fixed inset-0 bg-green-500 flex items-center justify-center z-50';
+            successMessage.innerHTML = `
+                <div class="text-center text-white">
+                    <div class="text-8xl mb-4 bounce-in">🎉</div>
+                    <h2 class="text-3xl font-bold mb-2">Welcome to Udhaari!</h2>
+                    <p class="text-xl">Your financial journey starts now</p>
+                </div>
+            `;
+            document.body.appendChild(successMessage);
+            
+            setTimeout(() => {
+                document.body.removeChild(successMessage);
+                showScreen('dashboard');
+            }, 2000);
+        }
+
+        function updateBudgetDisplay() {
+            const budgetLeft = monthlyAllowance - totalSpent;
+            const percentage = (budgetLeft / monthlyAllowance) * 100;
+            
+            document.getElementById('budget-left').textContent = `₹${budgetLeft.toLocaleString()}`;
+            document.getElementById('budget-progress').style.width = `${percentage}%`;
+            
+            // Change color based on percentage
+            const progressBar = document.getElementById('budget-progress');
+            if (percentage > 50) {
+                progressBar.className = 'bg-white rounded-full h-3 progress-bar';
+            } else if (percentage > 25) {
+                progressBar.className = 'bg-yellow-300 rounded-full h-3 progress-bar';
+            } else {
+                progressBar.className = 'bg-red-300 rounded-full h-3 progress-bar';
+            }
+        }
+
+        function selectCategory(category) {
+            // Remove previous selection
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('border-green-400', 'bg-green-50');
+                btn.classList.add('border-gray-200');
+            });
+            
+            // Add selection to clicked category
+            const selectedBtn = document.querySelector(`[data-category="${category}"]`);
+            selectedBtn.classList.remove('border-gray-200');
+            selectedBtn.classList.add('border-green-400', 'bg-green-50');
+            
+            selectedCategory = category;
+        }
+
+        function addExpense() {
+            const amount = document.getElementById('expense-amount').value;
+            const note = document.getElementById('expense-note').value;
+            
+            if (!amount || !selectedCategory) {
+                alert('Please enter amount and select category');
+                return;
+            }
+            
+            // Add to total spent
+            totalSpent += parseInt(amount);
+            updateBudgetDisplay();
+            
+            // Show success message
+            alert(`₹${amount} expense added successfully! 🎉`);
+            
+            // Reset form
+            document.getElementById('expense-amount').value = '';
+            document.getElementById('expense-note').value = '';
+            selectedCategory = '';
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('border-green-400', 'bg-green-50');
+                btn.classList.add('border-gray-200');
+            });
+            
+            // Go back to dashboard
+            showScreen('dashboard');
+        }
+
+        function calculateSplit() {
+            const billAmount = document.getElementById('bill-amount').value;
+            const memberCount = 3; // You + 2 friends
+            
+            if (billAmount) {
+                const perPerson = Math.round(billAmount / memberCount);
+                document.getElementById('per-person').textContent = `₹${perPerson}`;
+                
+                // Update who owes what
+                document.querySelectorAll('#who-owes span:nth-child(2)').forEach(span => {
+                    span.textContent = `₹${perPerson}`;
+                });
+            }
+        }
+
+        function addMember() {
+            const name = prompt('Enter friend\'s name:');
+            if (name) {
+                const membersList = document.getElementById('members-list');
+                const newMember = document.createElement('div');
+                newMember.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-xl';
+                newMember.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="text-xl mr-3">👤</span>
+                        <span class="font-medium">${name}</span>
+                    </div>
+                    <button class="text-red-500 text-sm" onclick="this.parentElement.remove(); calculateSplit();">Remove</button>
+                `;
+                membersList.appendChild(newMember);
+                calculateSplit();
+            }
+        }
+
+        function createSplit() {
+            const billAmount = document.getElementById('bill-amount').value;
+            if (!billAmount) {
+                alert('Please enter bill amount');
+                return;
+            }
+            
+            alert('Split created successfully! 🎉 Notifications sent to all members.');
+            showScreen('dashboard');
+        }
+
+        function clearAllNotifications() {
+            const notifications = document.querySelectorAll('.notification-item');
+            const container = document.getElementById('notifications-container');
+            
+            // Add fade-out animation to all notifications
+            notifications.forEach((notification, index) => {
+                setTimeout(() => {
+                    notification.classList.add('fade-out');
+                }, index * 100); // Stagger the animations
+            });
+            
+            // After animations complete, show empty state
+            setTimeout(() => {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="text-6xl mb-4">🎉</div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">All Clear!</h3>
+                        <p class="text-gray-600">No notifications to show. You're all caught up!</p>
+                        <button onclick="restoreNotifications()" class="mt-4 bg-blue-500 text-white px-6 py-2 rounded-full font-medium hover:bg-blue-600 transition-colors">
+                            Restore Notifications
+                        </button>
+                    </div>
+                `;
+                container.classList.add('bounce-in');
+            }, notifications.length * 100 + 500);
+        }
+
+        function restoreNotifications() {
+            const container = document.getElementById('notifications-container');
+            container.innerHTML = `
+                <!-- Budget Warning -->
+                <div class="notification-item bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-4 text-white card-shadow">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">⚠️</span>
+                        <h3 class="font-semibold">Budget Alert</h3>
+                    </div>
+                    <p class="text-white/90">You've spent 75% of your budget this month! Consider reducing expenses.</p>
+                </div>
+
+                <!-- Savings Tip -->
+                <div class="notification-item bg-white rounded-2xl p-4 card-shadow border-l-4 border-green-500">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">💡</span>
+                        <h3 class="font-semibold text-gray-800">Smart Tip</h3>
+                    </div>
+                    <p class="text-gray-600">Try cooking at hostel instead of ordering food. You could save ₹200-300 per week!</p>
+                </div>
+
+                <!-- Goal Progress -->
+                <div class="notification-item bg-white rounded-2xl p-4 card-shadow border-l-4 border-purple-500">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">🎯</span>
+                        <h3 class="font-semibold text-gray-800">Goal Update</h3>
+                    </div>
+                    <p class="text-gray-600">Great job! You're 16% closer to your new phone goal. Keep saving ₹800 monthly!</p>
+                </div>
+
+                <!-- Weekly Summary -->
+                <div class="notification-item bg-white rounded-2xl p-4 card-shadow border-l-4 border-blue-500">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">📊</span>
+                        <h3 class="font-semibold text-gray-800">Weekly Summary</h3>
+                    </div>
+                    <p class="text-gray-600">This week you spent ₹450. That's ₹50 less than last week. Well done! 🎉</p>
+                </div>
+
+                <!-- Friend Request -->
+                <div class="notification-item bg-white rounded-2xl p-4 card-shadow border-l-4 border-indigo-500">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-3">👥</span>
+                        <h3 class="font-semibold text-gray-800">Split Request</h3>
+                    </div>
+                    <p class="text-gray-600 mb-3">Rahul added you to "Dinner at Cafe Coffee Day" - ₹120 per person</p>
+                    <div class="flex space-x-3">
+                        <button class="flex-1 bg-green-500 text-white py-2 rounded-lg font-medium">Accept</button>
+                        <button class="flex-1 bg-gray-200 text-gray-700 py-2 rounded-lg font-medium">Decline</button>
+                    </div>
+                </div>
+            `;
+            container.classList.remove('bounce-in');
+        }
+
+        function changeTimeframe(timeframe) {
+            // Update button styles
+            document.querySelectorAll('.timeframe-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-500', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-600');
+            });
+            
+            document.getElementById(timeframe + '-btn').classList.remove('bg-gray-200', 'text-gray-600');
+            document.getElementById(timeframe + '-btn').classList.add('bg-blue-500', 'text-white');
+            
+            // Update insights data based on timeframe
+            if (timeframe === 'month') {
+                // Update real-time alert for monthly view
+                document.querySelector('#insights .bg-gradient-to-r.from-red-400 p').innerHTML = 'You\'re spending 25% faster than usual this month!';
+                document.querySelector('#insights .bg-gradient-to-r.from-red-400 .flex.items-center.justify-between').innerHTML = `
+                    <span class="text-white/80 text-sm">Current pace: ₹1,920/month</span>
+                    <span class="text-white font-semibold">vs ₹1,540 avg</span>
+                `;
+                
+                // Update chart title
+                document.querySelector('#insights .bg-white.rounded-2xl:nth-of-type(3) h3').textContent = 'Monthly Spending Trend';
+            } else {
+                // Reset to weekly view
+                document.querySelector('#insights .bg-gradient-to-r.from-red-400 p').innerHTML = 'You\'re spending 40% faster than usual this week!';
+                document.querySelector('#insights .bg-gradient-to-r.from-red-400 .flex.items-center.justify-between').innerHTML = `
+                    <span class="text-white/80 text-sm">Current pace: ₹64/day</span>
+                    <span class="text-white font-semibold">vs ₹45 avg</span>
+                `;
+                
+                // Update chart title
+                document.querySelector('#insights .bg-white.rounded-2xl:nth-of-type(3) h3').textContent = 'Weekly Spending Trend';
+            }
+        }
+
+        // Initialize the app
+        updateBudgetDisplay();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971fca24c0215471',t:'MTc1NTY3MDg3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
